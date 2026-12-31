@@ -27,6 +27,8 @@ services:
       # CrewMesh marketing site preview: plain static files, copied in from
       # the Cassie Chatbot project's crewmesh-website folder.
       - /home/mark/crewmesh-site:/srv/crewmesh-site:ro
+      # Zoey's photobooth page, served under fridgeoflove.duckdns.org/photobooth/.
+      - /home/mark/photobooth:/srv/photobooth:ro
       # Access logs, written by the log directive in the Caddyfile. The API
       # container mounts the same directory read-only to serve /api/stats.
       - ./logs:/var/log/caddy

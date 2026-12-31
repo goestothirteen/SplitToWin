@@ -18,7 +18,19 @@ fridgeoflove.duckdns.org {
 		-Server
 	}
 
-	reverse_proxy fridge:8025
+	# Zoey's photobooth: one static page in /home/mark/photobooth, served
+	# straight off disk. Everything else goes to the fridge app.
+	redir /photobooth /photobooth/ 308
+	handle_path /photobooth/* {
+		root * /srv/photobooth
+		header Cache-Control "no-cache"
+		header Permissions-Policy "camera=(self)"
+		file_server
+	}
+
+	handle {
+		reverse_proxy fridge:8025
+	}
 }
 
 split2win.duckdns.org {
@@ -51,6 +63,12 @@ split2win.duckdns.org {
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
 		-Server
+	}
+
+	# The FPL bot's stadium page (a Telegram Mini App), served by the bot itself.
+	@stadium path /stadium /stadium/*
+	handle @stadium {
+		reverse_proxy fpl-bot:8080
 	}
 
 	# The API and the UI share one hostname, which is what removes CORS from
