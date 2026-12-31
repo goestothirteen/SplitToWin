@@ -61,9 +61,13 @@ split2win.duckdns.org {
 	header {
 		Referrer-Policy "strict-origin-when-cross-origin"
 		X-Content-Type-Options "nosniff"
-		X-Frame-Options "DENY"
 		-Server
 	}
+
+	# Telegram Web shows Mini Apps in a frame, so the stadium page is the one
+	# exception to "never inside another site".
+	@notstadium not path /stadium /stadium/*
+	header @notstadium X-Frame-Options "DENY"
 
 	# The FPL bot's stadium page (a Telegram Mini App), served by the bot itself.
 	@stadium path /stadium /stadium/*
